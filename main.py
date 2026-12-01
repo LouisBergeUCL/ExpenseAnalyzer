@@ -24,4 +24,13 @@ def calculate_total(data):
             total += data[category][expense]
     return total
 
-print(calculate_total(data))
+def calculate_by_category(data):
+    category_totals = {}
+    for category in data.keys():
+        total = 0
+        for expense in data[category].keys():
+            total += data[category][expense]
+        category_totals[category] = total
+    return category_totals
+
+print(calculate_by_category(data))
