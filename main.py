@@ -43,4 +43,15 @@ def get_most_expensive_category(data):
             highest_expense = category_totals[category]
     return highest_category, highest_expense
 
-print(get_most_expensive_category(data))
+def calculate_average_expense(data):
+    if data == {}:
+        return "Aucune données trouvées"
+    total_expense = 0
+    for category in data.keys():
+        for expense in data[category].keys():
+            total_expense += 1
+    if total_expense == 0 :
+        return "Aucune dépenses trouvées"
+    return calculate_total(data) / total_expense
+
+print(calculate_average_expense(data))
