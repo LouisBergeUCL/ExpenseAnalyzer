@@ -59,4 +59,6 @@ def rank_expenses(data):
     for category in data.keys():
         for expense in data[category].keys():
             expenses.append((expense, data[category][expense]))
-    return expenses
+    return sorted(expenses, key=lambda expense: expense[1], reverse=True)
+
+print(rank_expenses(data))
