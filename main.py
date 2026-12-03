@@ -61,4 +61,8 @@ def rank_expenses(data):
             expenses.append((expense, data[category][expense]))
     return sorted(expenses, key=lambda expense: expense[1], reverse=True)
 
-print(rank_expenses(data))
+def get_extreme_expenses(data):
+    expenses = rank_expenses(data)
+    return expenses[0], expenses[-1]
+
+print(get_extreme_expenses(data))
