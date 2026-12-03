@@ -64,5 +64,3 @@ def rank_expenses(data):
 def get_extreme_expenses(data):
     expenses = rank_expenses(data)
     return expenses[0], expenses[-1]
-
-print(get_extreme_expenses(data))
