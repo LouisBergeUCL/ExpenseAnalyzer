@@ -54,4 +54,9 @@ def calculate_average_expense(data):
         return "Aucune dépenses trouvées"
     return calculate_total(data) / total_expense
 
-print(calculate_average_expense(data))
+def rank_expenses(data):
+    expenses = []
+    for category in data.keys():
+        for expense in data[category].keys():
+            expenses.append((expense, data[category][expense]))
+    return expenses
